@@ -1,0 +1,70 @@
+resource "aws_security_group" "rds_sg" {
+  name        = "${var.project}-${var.environment}-rds-sg"
+  description = "Security group for RDS PostgreSQL instance"
+  vpc_id      = var.vpc_id
+
+  ingress {
+    description = "PostgreSQL access"
+    from_port   = 5432
+    to_port     = 5432
+    protocol    = "tcp"
+    cidr_blocks = var.allowed_cidr_blocks
+  }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project}-${var.environment}-rds-sg"
+  })
+}
+
+resource "aws_db_subnet_group" "rds_subnet_group" {
+  name        = "${var.project}-${var.environment}-rds-subnet-group"
+  description = "Subnet group for RDS instance"
+  subnet_ids  = var.subnet_ids
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project}-${var.environment}-rds-subnet-group"
+  })
+}
+
+resource "aws_db_instance" "rds" {
+  identifier        = "${var.project}-${var.environment}-rds"
+  allocated_storage = var.allocated_storage
+ storage_type      = "gp3"
+  storage_encrypted = true
+
+  engine         = var.db_engine
+  engine_version = var.db_engine_version
+  instance_class = var.db_instance_class
+
+  db_name  = var.db_name
+  username = var.db_username
+  password = var.db_password
+
+  parameter_group_name   = "default.${var.db_engine}${var.db_engine_pggroup}"
+  db_subnet_group_name   = aws_db_subnet_group.rds_subnet_group.name
+  vpc_security_group_ids = [aws_security_group.rds_sg.id]
+
+  multi_az = var.multi_az
+
+  deletion_protection       = var.deletion_protection
+  skip_final_snapshot       = var.skip_final_snapshot
+  final_snapshot_identifier = var.skip_final_snapshot ? null : "${var.project}-${var.environment}-final-snapshot"
+
+  performance_insights_enabled = var.performance_insights_enabled
+
+  auto_minor_version_upgrade = true
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project}-${var.environment}-rds"
+  })
+}
+                         
+                             

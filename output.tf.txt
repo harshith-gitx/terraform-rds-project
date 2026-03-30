@@ -1,0 +1,59 @@
+
+output "rds_instance_id" {
+  description = "The RDS instance identifier"
+  value       = aws_db_instance.rds.id
+}
+
+output "rds_endpoint" {
+  description = "Connection endpoint for the RDS instance (host:port)"
+  value       = aws_db_instance.rds.endpoint
+}
+
+output "rds_hostname" {
+  description = "Hostname of the RDS instance (without port)"
+  value       = aws_db_instance.rds.address
+}
+
+output "rds_port" {
+  description = "Port on which the RDS instance is listening"
+  value       = aws_db_instance.rds.port
+}
+
+output "rds_db_name" {
+  description = "Name of the default database"
+  value       = aws_db_instance.rds.db_name
+}
+
+output "rds_username" {
+  description = "Master username for the RDS instance"
+  value       = aws_db_instance.rds.username
+  sensitive   = true
+}
+
+output "rds_arn" {
+  description = "ARN of the RDS instance"
+  value       = aws_db_instance.rds.arn
+}
+
+output "rds_security_group_id" {
+  description = "ID of the security group attached to the RDS instance"
+ value       = aws_security_group.rds_sg.id
+}
+
+output "rds_subnet_group_name" {
+  description = "Name of the DB subnet group"
+  value       = aws_db_subnet_group.rds_subnet_group.name
+}
+
+output "rds_engine_version_actual" {
+  description = "Actual engine version running on the instance (may differ from requested)"
+  value       = aws_db_instance.rds.engine_version_actual
+}
+
+output "connection_string" {
+  description = "PostgreSQL connection string (without password)"
+  value       = "postgresql://${aws_db_instance.rds.username}@${aws_db_instance.rds.endpoint}/${aws_db_instance.rds.db_name}"
+  sensitive   = true
+}
+
+           

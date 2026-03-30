@@ -1,0 +1,25 @@
+region      = "ap-south-1"
+project     = "myproject"
+environment = "dev"
+
+vpc_id     = "vpc-0c9dbf2035d442aad"
+subnet_ids = ["subnet-05f54dc5342923980", "subnet-09be82bcf0407379c"]
+
+allowed_cidr_blocks = ["172.31.0.0/16"]
+
+db_engine         = "postgres"
+db_engine_version = "15.12"
+db_engine_pggroup = "15"
+db_instance_class = "db.t3.micro"
+
+db_name           = "mydatabase"
+db_username       = "dbadmin"
+db_password       = "Root123456"
+allocated_storage = 20
+
+
+multi_az                     = false
+deletion_protection          = false
+skip_final_snapshot          = true
+performance_insights_enabled = false
+
